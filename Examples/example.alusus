@@ -1,6 +1,6 @@
 import "Srl/errors";
 import "Apm";
-Apm.importPackage("Alusus/Logger@0.1");
+Apm.importPackage("Alusus/Logger@1.0");
 
 use Srl;
 
@@ -59,7 +59,7 @@ func test {
     logger.error["globals combine with entry properties", orderId: 17];
 
     // Errors can be attached to an entry, which adds errorCode and errorDetails.
-    def err: SrdRef[GenericError] = GenericError.new("E100", "something went wrong");
+    var err: SRef[GenericError] = GenericError.new("E100", "something went wrong");
     logger.error["failed with error object", (error: err, extra: "value")];
 
     // Manual entries without the macros.

@@ -4,10 +4,9 @@ import "Srl/Console";
 import "Srl/Time";
 import "Srl/errors";
 import "Srl/Map";
-import "Core/Ast";
-import "Spp";
+import "compiler";
 import "Apm";
-Apm.importPackage("Alusus/Sle@0.2", { "Srl/Time" });
+Apm.importPackage("Alusus/Sle@1.0", { "Srl/Time" });
 
 class Logger {
     use Srl;
@@ -19,14 +18,14 @@ class Logger {
         def DEBUG: 10;
     }
 
-    def globalBuf: StringBuilder;
-    def buf: StringBuilder;
+    var globalBuf: StringBuilder;
+    var buf: StringBuilder;
 
     // UTC (+00:00) is the default. Pass true to print local time with its offset instead.
-    def useLocalTime: Bool = false;
+    var useLocalTime: Bool = false;
 
     // Entries below this level are not printed. Unknown values are ignored.
-    def _logLevel: Int = Level.INFO;
+    var _logLevel: Int = Level.INFO;
     handler this.logLevel = Int {
         if value == Level.DEBUG or value == Level.INFO or value == Level.WARNING or value == Level.ERROR {
             this._logLevel = value;
@@ -83,9 +82,9 @@ class Logger {
     // A value needs quotes if it is empty or has a char that would break the key=value format.
     func _needsQuotes(str: CharsPtr): Bool {
         if str~cnt(0) == 0 return true;
-        def i: ArchInt = 0;
+        var i: ArchInt = 0;
         while str~cnt(i) != 0 {
-            def c: Char = str~cnt(i);
+            var c: Char = str~cnt(i);
             if c == ' ' or c == '=' or c == '"' or c == '\\' or c < ' ' or c~cast[Int] == 127 return true;
             ++i;
         }
@@ -101,9 +100,9 @@ class Logger {
         if key~cnt(0) == 0 {
             buf += '_';
         } else {
-            def i: ArchInt = 0;
+            var i: ArchInt = 0;
             while key~cnt(i) != 0 {
-                def c: Char = key~cnt(i);
+                var c: Char = key~cnt(i);
                 if c == ' ' or c == '=' or c == '"' or c < ' ' or c~cast[Int] == 127 {
                     buf += '_';
                 } else buf += c;
@@ -115,9 +114,9 @@ class Logger {
     }
 
     func _appendEscaped(buf: ref[StringBuilder], str: CharsPtr) {
-        def i: ArchInt = 0;
+        var i: ArchInt = 0;
         while str~cnt(i) != 0 {
-            def c: Char = str~cnt(i);
+            var c: Char = str~cnt(i);
             if c == '"' buf += "\\\""
             else if c == '\\' buf += "\\\\"
             else if c == '\n' buf += "\\n"

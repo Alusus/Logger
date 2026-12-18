@@ -31,14 +31,14 @@ time=2026-10-05T11:40:48+00:00 level=info message="logged in" user=hisham age=22
 
 ```
 اشمل "مـحا"؛
-مـحا.اشمل_حزمة("Alusus/Logger@0.1"، "مـسجل")؛
+مـحا.اشمل_حزمة("Alusus/Logger@1.0"، "مـسجل")؛
 ```
 
 <div dir=ltr>
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Logger@0.1");
+Apm.importPackage("Alusus/Logger@1.0");
 ```
 
 </div>
@@ -89,7 +89,7 @@ time=2026-10-05T11:40:48+00:00 level=info message="logged in" user=hisham age=22
 * كائنات الخطأ (`خـطأ`)، وتضيف خاصيتين: `<مفتاح>.code` و`<مفتاح>.msg`.
 
 ```
-عرف خ: سـندنا[خـطأ_عام] = خـطأ_عام.أنشئ("E100"، "حدث خطأ ما")؛
+متغير خ: سـندنا[خـطأ_عام] = خـطأ_عام.أنشئ("E100"، "حدث خطأ ما")؛
 سجل.خطأ["فشل"، (error: خ، إضافي: "قيمة")]؛
 ```
 

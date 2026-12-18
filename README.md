@@ -24,7 +24,7 @@ Import the library as follows:
 
 ```
 import "Apm";
-Apm.importPackage("Alusus/Logger@0.1");
+Apm.importPackage("Alusus/Logger@1.0");
 ```
 
 ## Usage
@@ -65,7 +65,7 @@ compile error. The supported value types are:
 * `Error` objects, which add two properties: `<key>.code` and `<key>.msg`.
 
 ```
-def err: SrdRef[GenericError] = GenericError.new("E100", "something went wrong");
+var err: SRef[GenericError] = GenericError.new("E100", "something went wrong");
 logger.error["failed", (error: err, extra: "value")];
 ```
 

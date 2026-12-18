@@ -1,29 +1,30 @@
 اشمل "Logger.alusus"؛
 
-عرف مـسجل: لقب Logger؛
+ترجمة ar مـسجل: Logger؛
 @دمج صنف مـسجل {
-    عرف مـستوى: {
-        عرف خـطأ: لقب Logger.Level.ERROR؛
-        عرف تـحذير: لقب Logger.Level.WARNING؛
-        عرف مـعلومات: لقب Logger.Level.INFO؛
-        عرف تـنقيح: لقب Logger.Level.DEBUG؛
+    ترجمة ar مـستوى: Level؛
+    @دمج عرف Level: {
+        ترجمة ar خـطأ: ERROR؛
+        ترجمة ar تـحذير: WARNING؛
+        ترجمة ar مـعلومات: INFO؛
+        ترجمة ar تـنقيح: DEBUG؛
     }
 
-    عرف استخدم_الوقت_المحلي: لقب useLocalTime؛
-    عرف مستوى_التسجيل: لقب logLevel؛
-    عرف اسم_المستوى: لقب levelName؛
+    ترجمة ar استخدم_الوقت_المحلي: useLocalTime؛
+    ترجمة ar مستوى_التسجيل: logLevel؛
+    ترجمة ar اسم_المستوى: levelName؛
 
-    عرف حدد: لقب set؛
-    عرف فرغ: لقب clear؛
+    ترجمة ar حدد: set؛
+    ترجمة ar فرغ: clear؛
 
-    عرف مـدخل: لقب Entry؛
+    ترجمة ar مـدخل: Entry؛
     @دمج صنف مـدخل {
-        عرف حدد: لقب set؛
-        عرف أرسل: لقب send؛
+        ترجمة ar حدد: set؛
+        ترجمة ar أرسل: send؛
     }
 
-    عرف خطأ: لقب error؛
-    عرف تحذير: لقب warning؛
-    عرف معلومات: لقب info؛
-    عرف تنقيح: لقب debug؛
+    ترجمة ar خطأ: error؛
+    ترجمة ar تحذير: warning؛
+    ترجمة ar معلومات: info؛
+    ترجمة ar تنقيح: debug؛
 }
